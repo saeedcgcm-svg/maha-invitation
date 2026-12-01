@@ -542,7 +542,7 @@ textarea.input { min-height: 84px; resize: vertical; }
   tick();
 
   // ── RSVP → Google Sheets (Apps Script web app) ──
-  var RSVP_ENDPOINT = ""; /* يُضاف رابط Apps Script الجديد هنا */ // شيت: تأكيد حضور — ملكة مها وماجد
+  var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyvfNcWeB1cxStSauO6U2bFJgP_RBSHN4AQecr9iScTgXQEv0XiHWKpUxMOQ2AZ76dk/exec"; // شيت: تأكيد حضور — ملكة مها وماجد
   var SENT_KEY = 'rsvp-sent-maha-majed';
   var form = document.getElementById('rsvp-form'), msg = document.getElementById('form-msg'), btn = document.getElementById('send');
   try { if (localStorage.getItem(SENT_KEY)) { form.classList.add('done'); msg.textContent = 'تم استلام ردك مسبقًا، شكرًا لك.'; } } catch (e) {}
