@@ -180,6 +180,8 @@ body.opened .std { opacity: 1; transform: none; }
   background: none; border: 0; cursor: pointer; font-family: var(--text);
   align-self: end;
 }
+.stage .hint { position: absolute; left: 46%; top: 52.5%; translate: -50% 0; align-self: auto; z-index: 2; white-space: nowrap;
+  font-size: clamp(13px, 3.6vw, 16px); font-weight: 700; text-shadow: 0 1px 8px rgba(80,50,45,.8), 0 0 2px rgba(80,50,45,.6); }
 .hint svg { width: 22px; height: 22px; animation: bob 1.8s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(5px); } }
 /* ── INVITATION CARD (photographed lace, 9-slice) ── */
@@ -380,14 +382,15 @@ textarea.input { min-height: 84px; resize: vertical; }
           <span class="std-date">13 . 01 . 2027</span>
         </div>
       </div>
+
+        <button class="hint" id="hint" type="button">
+        <span>مرّر للأسفل لقراءة الدعوة</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
 
     <audio id="bgm" src="music.mp3" preload="auto"></audio>
 
-    <button class="hint" id="hint" type="button">
-      <span>مرّر للأسفل لقراءة الدعوة</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-    </button>
   </section>
 
   <!-- INVITATION CARD -->
