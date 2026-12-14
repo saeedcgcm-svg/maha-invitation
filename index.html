@@ -470,6 +470,10 @@ textarea.input { min-height: 84px; resize: vertical; }
     <div class="panel" id="rsvp">
       <form class="rsvp" id="rsvp-form" novalidate>
         <h3>تأكيد الحضور</h3>
+        <div class="field">
+          <label for="guest-name">الاسم <span aria-hidden="true">*</span></label>
+          <input class="input" id="guest-name" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="اكتب اسمك">
+        </div>
         <fieldset class="field">
           <legend>تأكيد الحضور</legend>
           <label class="choice"><input type="radio" name="attend" id="attend-yes" value="سأحضر"><span>نعم، بكل سرور</span></label>
@@ -542,20 +546,22 @@ textarea.input { min-height: 84px; resize: vertical; }
 
   // ── RSVP → Google Sheets (Apps Script web app) ──
   var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyvfNcWeB1cxStSauO6U2bFJgP_RBSHN4AQecr9iScTgXQEv0XiHWKpUxMOQ2AZ76dk/exec"; // شيت: تأكيد حضور — ملكة مها وماجد
-  var SENT_KEY = 'rsvp-sent-maha-majed';
+  var SENT_KEY = 'rsvp-sent-maha-majed-v2';
   var form = document.getElementById('rsvp-form'), msg = document.getElementById('form-msg'), btn = document.getElementById('send');
   try { if (localStorage.getItem(SENT_KEY)) { form.classList.add('done'); msg.textContent = 'تم استلام ردك مسبقًا، شكرًا لك.'; } } catch (e) {}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var nameEl = form.elements.name, guestName = nameEl.value.replace(/\s+/g, ' ').trim();
+    if (guestName.length < 2) { msg.textContent = 'فضلًا اكتب اسمك قبل الإرسال.'; nameEl.focus(); return; }
     var att = form.querySelector('input[name="attend"]:checked');
     if (!att) { msg.textContent = 'فضلًا اختر الحضور أو الاعتذار.'; return; }
     if (!RSVP_ENDPOINT) { msg.textContent = 'سيتم تفعيل تأكيد الحضور قريبًا.'; return; }
     btn.disabled = true; msg.textContent = 'جارٍ الإرسال…';
-    var body = new URLSearchParams({ attendance: att.value, message: form.elements.message.value.trim() });
+    var body = new URLSearchParams({ name: guestName, attendance: att.value, message: form.elements.message.value.trim() });
     fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })
       .then(function () {
         form.classList.add('done');
-        msg.textContent = att.value === 'سأحضر' ? 'شكرًا لك، تم تأكيد حضورك. نسعد بلقائك.' : 'شكرًا لك، وصل اعتذارك وتمنياتك.';
+        msg.textContent = att.value === 'سأحضر' ? 'شكرًا لك ' + guestName + '، تم تأكيد حضورك. نسعد بلقائك.' : 'شكرًا لك ' + guestName + '، وصل اعتذارك وتمنياتك.';
         try { localStorage.setItem(SENT_KEY, '1'); } catch (e) {}
       })
       .catch(function () { msg.textContent = 'تعذّر الإرسال، تأكد من الاتصال وحاول مرة أخرى.'; })
